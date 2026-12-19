@@ -1,0 +1,24 @@
+#!/bin/bash
+
+#SBATCH --job-name=Reduc
+#SBATCH --partition=hpc-bio-mendel
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=4
+#SBATCH --output=Reduc_%j.out
+#SBATCH --error=Reduc_%j.err
+
+# Cargar el módulo de Anaconda
+module load anaconda/2025.06
+
+# Obtener el tamaño del array desde la línea de comandos
+export VALUE=$1
+
+# Establecer el número de hilos de Numba
+export NUMBA_NUM_THREADS=$SLURM_CPUS_PER_TASK
+
+# Mostrar los parámetros de ejecución
+echo "Array size: $VALUE"
+echo "Number of cores: $SLURM_CPUS_PER_TASK"
+
+# Ejecutar el notebook con ipython
+ipython reduc-operation-array-par-alumno13.ipynb
