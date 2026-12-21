@@ -1,0 +1,19 @@
+#!/bin/bash
+
+#SBATCH --job-name=GC
+#SBATCH --partition=hpc-bio-mendel
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=4
+#SBATCH --output=GC_%j.out
+#SBATCH --error=GC_%j.err
+
+# Cargar el módulo de Anaconda
+module load anaconda/2025.06
+
+export NUMBA_NUM_THREADS=$SLURM_CPUS_PER_TASK
+
+# Mostrar los parámetros de ejecución
+echo "Number of cores: $SLURM_CPUS_PER_TASK"
+
+# Ejecutar el notebook con ipython
+ipython GC_content-par-solution-alumno13.ipynb
